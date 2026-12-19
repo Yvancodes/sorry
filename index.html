@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For You — A Bouquet &amp; An Apology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient floating rose petals canvas -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle warm sunlight & paper grain overlay -->
+  <div class="ambient-light" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top minimal bar -->
+  <header class="top-bar">
+    <div class="brand-mark">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-text">A Quiet Offering</span>
+    </div>
+
+    <div class="top-actions">
+      <button
+        id="petalShowerBtn"
+        class="icon-pill"
+        type="button"
+        title="Release a soft breeze of petals"
+        aria-label="Release a breeze of petals"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3c2.8 2.4 4.5 5.4 4.5 8.5A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.5C7.5 8.4 9.2 5.4 12 3z" />
+          <path d="M12 16v5" />
+          <path d="M8.5 19.5c1.2-.8 2.3-1.2 3.5-1.2s2.3.4 3.5 1.2" />
+        </svg>
+        <span>Breeze</span>
+      </button>
+
+      <button
+        id="soundToggleBtn"
+        class="icon-pill"
+        type="button"
+        aria-pressed="true"
+        title="Toggle gentle chime sounds"
+      >
+        <svg class="sound-on-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="sound-off-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="soundToggleLabel">Chime</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- Left Column: Hand-crafted Interactive Flower Bouquet -->
+    <section class="bouquet-panel" aria-label="Interactive Flower Bouquet">
+      <div class="bouquet-frame">
+        <div class="bouquet-halo" aria-hidden="true"></div>
+
+        <!-- Lush Multi-Layer Botanical SVG Bouquet -->
+        <svg
+          id="bouquetSvg"
+          class="bouquet-svg"
+          viewBox="0 0 560 670"
+          role="img"
+          aria-label="A hand-tied flower bouquet of garden roses, peonies, tulips, eucalyptus, and baby's breath wrapped in linen paper with a velvet ribbon"
+        >
+          <defs>
+            <!-- Soft ground shadow -->
+            <radialGradient id="groundShadowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3A2521" stop-opacity="0.22" />
+              <stop offset="65%" stop-color="#3A2521" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#3A2521" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Boutique kraft & linen wrapping paper gradients -->
+            <linearGradient id="wrapBackLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E7D8C3" />
+              <stop offset="60%" stop-color="#D4BE9F" />
+              <stop offset="100%" stop-color="#BEA382" />
+            </linearGradient>
+
+            <linearGradient id="wrapBackRight" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#EFE3D1" />
+              <stop offset="55%" stop-color="#DAC4A8" />
+              <stop offset="100%" stop-color="#C1A584" />
+            </linearGradient>
+
+            <linearGradient id="tissuePaper" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF8" />
+              <stop offset="70%" stop-color="#F6EDE1" />
+              <stop offset="100%" stop-color="#E8D8C5" />
+            </linearGradient>
+
+            <linearGradient id="wrapFrontLeft" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#E6D5BE" />
+              <stop offset="52%" stop-color="#D3BA9A" />
+              <stop offset="100%" stop-color="#B89B78" />
+            </linearGradient>
+
+            <linearGradient id="wrapFrontRight" x1="80%" y1="0%" x2="20%" y2="100%">
+              <stop offset="0%" stop-color="#F1E5D3" />
+              <stop offset="50%" stop-color="#DEC8AC" />
+              <stop offset="100%" stop-color="#C3A785" />
+            </linearGradient>
+
+            <linearGradient id="wrapInnerShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#513A2A" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#513A2A" stop-opacity="0" />
+            </linearGradient>
+
+            <!-- Velvet Ribbon Gradients (updated dynamically by theme palette) -->
+            <linearGradient id="ribbonMainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop id="ribbonStop1" offset="0%" stop-color="#A63245" />
+              <stop id="ribbonStop2" offset="50%" stop-color="#7D1E2E" />
+              <stop id="ribbonStop3" offset="100%" stop-color="#59121F" />
+            </linearGradient>
+
+            <linearGradient id="ribbonLightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="ribbonLight1" offset="0%" stop-color="#C54A5E" />
+              <stop id="ribbonLight2" offset="55%" stop-color="#8B2335" />
+              <stop id="ribbonLight3" offset="100%" stop-color="#601522" />
+            </linearGradient>
+
+            <!-- Stem gradient -->
+            <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3E5C45" />
+              <stop offset="45%" stop-color="#66896A" />
+              <stop offset="100%" stop-color="#36503C" />
+            </linearGradient>
+
+            <!-- Subtle drop shadows for botanical depth -->
+            <filter id="bloomShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2E1A18" flood-opacity="0.2" />
+            </filter>
+
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#33201B" flood-opacity="0.16" />
+            </filter>
+
+            <filter id="paperShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#3B261C" flood-opacity="0.14" />
+            </filter>
+
+            <!-- Dynamic floral gradients injected by script.js -->
+          </defs>
+          <defs id="dynamicDefs"></defs>
+
+          <!-- Ground reflection shadow -->
+          <ellipse cx="280" cy="634" rx="145" ry="22" fill="url(#groundShadowGrad)" />
+
+          <!-- Entire Bouquet Assembly (for gentle living sway) -->
+          <g id="bouquetWhole" class="bouquet-whole">
+            <!-- LAYER 1: Back Boutique Wrapping Paper & Crinkled Tissue -->
+            <g id="wrapBackLayer" filter="url(#paperShadow)">
+              <!-- Left tall angled wrap sheet -->
+              <path
+                d="M 280 578 L 106 232 Q 152 170 232 152 L 298 446 Z"
+                fill="url(#wrapBackLeft)"
+                stroke="#C3AA8C"
+                stroke-width="1"
+              />
+              <!-- Right tall angled wrap sheet -->
+              <path
+                d="M 280 578 L 456 226 Q 406 164 328 150 L 264 446 Z"
+                fill="url(#wrapBackRight)"
+                stroke="#CEB69A"
+                stroke-width="1"
+              />
+              <!-- Center back peak -->
+              <path
+                d="M 280 490 L 182 178 Q 280 132 378 178 Z"
+                fill="url(#wrapBackRight)"
+                opacity="0.92"
+              />
+              <!-- Crisp cream tissue paper ruffled peeks -->
+              <path
+                d="M 142 268 Q 168 188 232 184 Q 252 152 288 168 Q 332 150 362 192 Q 418 202 426 274 L 352 430 L 210 430 Z"
+                fill="url(#tissuePaper)"
+                opacity="0.94"
+              />
+              <!-- Tissue paper soft fold highlights -->
+              <path
+                d="M 176 238 Q 225 270 264 398"
+                fill="none"
+                stroke="#E4D4BF"
+                stroke-width="1.4"
+                opacity="0.7"
+              />
+              <path
+                d="M 386 236 Q 338 274 298 398"
+                fill="none"
+                stroke="#E4D4BF"
+                stroke-width="1.4"
+                opacity="0.7"
+              />
+            </g>
+
+            <!-- LAYER 2: Back Foliage (Eucalyptus, Rose Leaves, Fern Sprigs) -->
+            <g id="foliageBackLayer"></g>
+
+            <!-- LAYER 3: Lower Stems Bundle (visible below cone) -->
+            <g id="stemsLowerLayer">
+              <path d="M 273 458 L 256 608" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M 278 458 L 270 618" stroke="url(#stemGrad)" stroke-width="6" stroke-linecap="round" />
+              <path d="M 282 458 L 286 616" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M 287 458 L 301 605" stroke="url(#stemGrad)" stroke-width="5" stroke-linecap="round" />
+              <path d="M 269 458 L 246 594" stroke="#4F7054" stroke-width="4" stroke-linecap="round" />
+              <path d="M 291 458 L 312 592" stroke="#45654B" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <!-- LAYER 4: Mid Flowers (Tulips, Lavender, Buds, Baby's Breath) -->
+            <g id="midFlowersLayer"></g>
+
+            <!-- LAYER 5: Hero Blooms (Multi-Layered Garden Roses & Peonies) -->
+            <g id="heroFlowersLayer"></g>
+
+            <!-- LAYER 6: Delicate Foreground Wisps & Baby's Breath -->
+            <g id="frontAccentLayer"></g>
+
+            <!-- LAYER 7: Front Folded Wrapping Cone -->
+            <g id="wrapFrontLayer" filter="url(#paperShadow)">
+              <!-- Soft interior rim shadow -->
+              <path
+                d="M 148 344 Q 280 390 412 344 L 352 454 L 208 454 Z"
+                fill="url(#wrapInnerShadow)"
+              />
+
+              <!-- Front left overlapping kraft sheet -->
+              <path
+                d="M 140 342 Q 214 388 308 438 L 322 574 Q 290 598 258 586 L 210 470 Z"
+                fill="url(#wrapFrontLeft)"
+                stroke="#BFA484"
+                stroke-width="1"
+              />
+              <!-- Crisp folded cuff left -->
+              <path
+                d="M 140 342 Q 194 374 264 412 L 246 426 Q 186 392 146 356 Z"
+                fill="#F4E9D9"
+                opacity="0.88"
+              />
+
+              <!-- Front right overlapping kraft sheet -->
+              <path
+                d="M 422 338 Q 346 392 252 444 L 246 576 Q 284 602 316 582 L 352 468 Z"
+                fill="url(#wrapFrontRight)"
+                stroke="#C5AB8C"
+                stroke-width="1"
+              />
+              <!-- Crisp folded cuff right -->
+              <path
+                d="M 422 338 Q 368 378 296 418 L 312 432 Q 374 396 416 352 Z"
+                fill="#FAF2E6"
+                opacity="0.9"
+              />
+
+              <!-- Subtle paper pleat crease lines -->
+              <path d="M 184 392 L 266 560" stroke="#A68A68" stroke-width="0.9" opacity="0.45" />
+              <path d="M 378 390 L 296 562" stroke="#A68A68" stroke-width="0.9" opacity="0.45" />
+              <path d="M 284 446 L 280 578" stroke="#9C7F5D" stroke-width="1" opacity="0.35" />
+            </g>
+
+            <!-- LAYER 8: Sculpted Velvet Ribbon, Bow & Gift Tag -->
+            <g id="ribbonLayer" filter="url(#softShadow)">
+              <!-- Flowing ribbon tails (gentle CSS sway) -->
+              <g class="ribbon-tails">
+                <path
+                  d="M 272 466 C 244 508, 224 548, 206 594 L 222 586 L 229 602 C 248 558, 266 518, 286 472 Z"
+                  fill="url(#ribbonMainGrad)"
+                />
+                <path
+                  d="M 290 468 C 318 506, 336 550, 358 590 L 341 584 L 336 600 C 315 558, 298 518, 276 472 Z"
+                  fill="url(#ribbonLightGrad)"
+                />
+                <!-- Subtle ribbon sheen -->
+                <path
+                  d="M 275 478 C 254 516, 236 550, 222 582"
+                  fill="none"
+                  stroke="#E8A2AE"
+                  stroke-width="1.2"
+                  opacity="0.32"
+                />
+              </g>
+
+              <!-- Waist wrap band -->
+              <path
+                d="M 224 448 Q 280 472 338 448 L 334 468 Q 280 490 228 468 Z"
+                fill="url(#ribbonMainGrad)"
+              />
+
+              <!-- Bow left loop -->
+              <path
+                d="M 276 462 C 236 434, 194 438, 198 468 C 202 496, 244 494, 276 470 Z"
+                fill="url(#ribbonLightGrad)"
+              />
+              <path
+                d="M 268 465 C 240 450, 214 454, 216 468 C 218 480, 244 480, 268 468 Z"
+                fill="#4D0F1B"
+                opacity="0.4"
+              />
+
+              <!-- Bow right loop -->
+              <path
+                d="M 284 462 C 324 434, 366 438, 362 468 C 358 496, 316 494, 284 470 Z"
+                fill="url(#ribbonLightGrad)"
+              />
+              <path
+                d="M 292 465 C 320 450, 346 454, 344 468 C 342 480, 316 480, 292 468 Z"
+                fill="#4D0F1B"
+                opacity="0.4"
+              />
+
+              <!-- Center velvet knot -->
+              <rect
+                x="268"
+                y="452"
+                width="24"
+                height="26"
+                rx="9"
+                fill="url(#ribbonMainGrad)"
+                stroke="#B84B5D"
+                stroke-width="0.6"
+              />
+              <ellipse cx="277" cy="460" rx="5" ry="3" fill="#F2B8C2" opacity="0.25" />
+
+              <!-- Hanging Boutique Gift Tag -->
+              <g transform="translate(320, 476)">
+                <g class="gift-tag">
+                  <path d="M 0 -8 Q 4 4 10 14" fill="none" stroke="#9C8468" stroke-width="1.2" />
+                  <path
+                    d="M 2 14 L 22 14 L 30 24 L 30 74 Q 30 78 26 78 L -2 78 Q -6 78 -6 74 L -6 24 Z"
+                    fill="#FBF6EE"
+                    stroke="#CBB394"
+                    stroke-width="1.1"
+                  />
+                  <circle cx="12" cy="22" r="2.6" fill="#FAF5EE" stroke="#B69B7B" stroke-width="1" />
+                  <text
+                    x="12"
+                    y="52"
+                    text-anchor="middle"
+                    font-family="'Caveat', cursive"
+                    font-size="15"
+                    fill="#6E4F46"
+                    transform="rotate(-90 12 52)"
+                  >
+                    for you
+                  </text>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Subtle whisper note revealed when hovering/clicking any bloom -->
+        <div id="flowerWhisper" class="flower-whisper" role="status" aria-live="polite">
+          <span class="whisper-dot" aria-hidden="true"></span>
+          <span id="flowerWhisperText">Tap any flower to read its quiet meaning</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Opening Apology Envelope & Full Unfolding Letter -->
+    <section class="letter-panel" aria-label="Apology Letter">
+      <div class="intro-heading" id="introHeading">
+        <p class="eyebrow">With all my heart</p>
+        <h1 class="main-title">I&rsquo;m Truly Sorry</h1>
+        <p class="subtitle">
+          Words are never enough on their own, so I brought you flowers and wrote everything I should have said sooner.
+        </p>
+      </div>
+
+      <!-- Interactive 3D Envelope Wrapper -->
+      <div class="envelope-experience" id="envelopeExperience">
+        <div
+          id="envelope"
+          class="envelope"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-label="Open the apology letter envelope"
+        >
+          <!-- Envelope Drop Shadow -->
+          <div class="envelope-shadow" aria-hidden="true"></div>
+
+          <!-- Back wall & botanical interior liner -->
+          <div class="envelope-back"></div>
+
+          <!-- Tucked folded letter preview that peeks on hover and rises smoothly on open -->
+          <div class="envelope-letter-slip" aria-hidden="true">
+            <div class="slip-inner">
+              <span class="slip-ornament" aria-hidden="true">&#10047;</span>
+              <div class="slip-salutation" id="slipSalutation">My Crush,</div>
+              <div class="slip-teaser">I&rsquo;m truly sorry for letting you down&hellip;</div>
+              <div class="slip-line"></div>
+              <div class="slip-line short"></div>
+            </div>
+          </div>
+
+          <!-- Front Envelope Pocket (Left, Right, Bottom folds) -->
+          <div class="envelope-pocket">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom"></div>
+
+            <!-- Front Handwritten Recipient Callout -->
+            <div class="envelope-address">
+              <span class="address-label">For</span>
+              <span id="envelopeRecipient" class="address-name">My Crush</span>
+            </div>
+
+            <!-- Tiny tucked baby's breath sprig detail on the envelope corner -->
+            <svg class="envelope-sprig" viewBox="0 0 90 90" aria-hidden="true">
+              <path d="M 14 78 Q 36 52 68 20" fill="none" stroke="#6E8F72" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M 38 52 Q 44 34 52 24" fill="none" stroke="#7A9A7E" stroke-width="1.1" stroke-linecap="round" />
+              <path d="M 46 42 Q 60 38 72 34" fill="none" stroke="#7A9A7E" stroke-width="1.1" stroke-linecap="round" />
+              <circle cx="68" cy="20" r="3.4" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="0.7" />
+              <circle cx="52" cy="24" r="3" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="0.7" />
+              <circle cx="72" cy="34" r="2.8" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="0.7" />
+              <circle cx="58" cy="30" r="2.2" fill="#FFFDF8" />
+              <circle cx="44" cy="37" r="2.2" fill="#FFFDF8" />
+            </svg>
+          </div>
+
+          <!-- Top 3D Rotating Flap -->
+          <div class="envelope-flap">
+            <div class="flap-front"></div>
+            <div class="flap-back"></div>
+          </div>
+
+          <!-- Embossed Burgundy Wax Seal with pre-open beacon rings -->
+          <div class="wax-seal" id="waxSeal" aria-hidden="true">
+            <span class="wax-ring wax-ring-1"></span>
+            <span class="wax-ring wax-ring-2"></span>
+            <svg class="wax-seal-svg" viewBox="0 0 100 100">
+              <defs>
+                <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                  <stop id="waxStop1" offset="0%" stop-color="#BA3E52" />
+                  <stop id="waxStop2" offset="52%" stop-color="#871E30" />
+                  <stop id="waxStop3" offset="100%" stop-color="#530E1A" />
+                </radialGradient>
+                <linearGradient id="waxGlintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF7E8" stop-opacity="0" />
+                  <stop offset="45%" stop-color="#FFF7E8" stop-opacity="0.45" />
+                  <stop offset="55%" stop-color="#FFF7E8" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#FFF7E8" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Organic irregular poured-wax border -->
+              <path
+                d="M 50 6 C 63 5, 74 11, 82 20 C 90 29, 95 40, 93 52 C 91 65, 86 77, 76 85 C 66 93, 54 96, 42 93 C 29 90, 17 84, 11 72 C 5 60, 5 46, 10 33 C 15 20, 26 11, 38 8 C 42 7, 46 6, 50 6 Z"
+                fill="url(#waxGrad)"
+              />
+              <!-- Inner recessed stamp ring -->
+              <circle cx="50" cy="50" r="31" fill="none" stroke="#D97E8D" stroke-width="1.4" opacity="0.45" />
+              <circle cx="50" cy="50" r="28" fill="none" stroke="#3F0A13" stroke-width="1.6" opacity="0.55" />
+              <!-- Embossed tiny rose / heart motif -->
+              <path
+                d="M 50 64 C 50 64, 34 53.5, 34 43.5 C 34 38, 38.2 34, 43.2 34 C 46.5 34, 48.8 35.8, 50 38.2 C 51.2 35.8, 53.5 34, 56.8 34 C 61.8 34, 66 38, 66 43.5 C 66 53.5, 50 64, 50 64 Z"
+                fill="none"
+                stroke="#F2D1B3"
+                stroke-width="2.1"
+                stroke-linejoin="round"
+                opacity="0.9"
+              />
+              <path
+                d="M 46 46 Q 50 42 54 46 Q 50 51 46 46 Z"
+                fill="#F2D1B3"
+                opacity="0.78"
+              />
+              <!-- Subtle traveling shimmer glint across seal -->
+              <circle class="wax-glint" cx="50" cy="50" r="38" fill="url(#waxGlintGrad)" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="open-hint" id="openHint">
+          <span class="hint-pulse" aria-hidden="true"></span>
+          <span>Tap the wax seal to break it &amp; read your letter</span>
+        </p>
+      </div>
+
+      <!-- Full Unfolded Cotton-Paper Apology Letter -->
+      <article class="letter-sheet" id="letterSheet" aria-hidden="true">
+        <div class="letter-paper">
+          <!-- Subtle horizontal fold crease that smooths out as the letter unfolds -->
+          <div class="paper-fold-crease" aria-hidden="true"></div>
+
+          <!-- Decorative pressed botanical corner watermark -->
+          <svg class="letter-watermark" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M 18 104 Q 46 64 98 20" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <path d="M 44 72 C 30 62, 26 48, 38 44 C 46 42, 50 56, 44 72 Z" fill="currentColor" opacity="0.22" />
+            <path d="M 62 54 C 76 58, 86 50, 82 38 C 78 30, 66 40, 62 54 Z" fill="currentColor" opacity="0.22" />
+            <circle cx="98" cy="20" r="6" fill="currentColor" opacity="0.25" />
+            <circle cx="88" cy="28" r="4" fill="currentColor" opacity="0.18" />
+          </svg>
+
+          <div class="letter-header">
+            <span class="letter-date" id="letterDate"></span>
+            <button
+              id="closeLetterBtn"
+              class="fold-btn"
+              type="button"
+              title="Fold the letter back into the envelope"
+            >
+              Fold back
+            </button>
+          </div>
+
+          <!-- Edit the greeting, letter paragraphs, and signature below before uploading -->
+          <h2 class="letter-salutation" id="letterSalutation">My Crush,</h2>
+
+          <div class="letter-body" id="letterBody">
+            <p>
+              I know you&rsquo;re upset with me, and honestly, you have every right to be. I keep inviting you to play together, only for something sudden and urgent to come up and cancel our plans again and again.
+            </p>
+            <p>
+              I can only imagine how frustrating and disappointing it feels to make time for me and look forward to playing, only to have it cut short or cancelled at the last minute. Even when those urgent things come out of nowhere, it isn&rsquo;t fair to you, and I never want you to feel like an afterthought or like our time doesn&rsquo;t matter to me.
+            </p>
+            <p>
+              You mean so much to me, and spending time with you &mdash; even just playing together &mdash; is something I genuinely treasure. I&rsquo;m truly sorry for breaking those moments and for letting you down when I should have been right there with you.
+            </p>
+            <p>
+              I promise I&rsquo;ll do better at planning ahead and protecting our time so I don&rsquo;t keep cancelling on you. Whenever you&rsquo;re ready, I&rsquo;d love to make it up to you &mdash; no interruptions, just you and me.
+            </p>
+          </div>
+
+          <div class="letter-closing-block">
+            <p class="letter-closing" id="letterClosing">Truly sorry, and always yours,</p>
+            <p class="letter-signature" id="letterSignature">Me</p>
+          </div>
+
+          <!-- Thoughtful Response Actions -->
+          <div class="letter-footer">
+            <div class="response-buttons" id="responseButtons">
+              <button id="forgiveBtn" class="btn-warm" type="button">
+                Accept this bouquet
+              </button>
+              <button id="needTimeBtn" class="btn-soft" type="button">
+                I need a little time
+              </button>
+            </div>
+            <p class="response-note" id="responseNote" aria-live="polite"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
